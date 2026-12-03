@@ -3,6 +3,7 @@ import { useRouter } from 'expo-router';
 import { Pressable, ScrollView, StyleSheet, Text } from 'react-native';
 import { useStudyPlan } from '../context/StudyPlanContext';
 import { FormField } from '../components/FormField';
+import { PhotoField } from '../components/PhotoField';
 
 // Returns one message per problem. An empty object means the draft is valid.
 function validateSession({ title, steps }) {
@@ -25,6 +26,7 @@ export default function SessionFormScreen() {
   const [title, setTitle] = useState('');
   const [goal, setGoal] = useState('');
   const [hasTriedToSave, setHasTriedToSave] = useState(false);
+  const [photoUri, setPhotoUri] = useState(null);
 
   // Errors are worked out from the draft on every render, so they're never out of date.
   const errors = validateSession({ title, steps: selectedSteps });
@@ -62,6 +64,12 @@ export default function SessionFormScreen() {
         placeholder="What should this session get done?"
         multiline
         style={styles.multiline}
+      />
+
+      <PhotoField
+        label="Photo (optional)"
+        uri={photoUri}
+        onChange={setPhotoUri}
       />
 
       {stepsError && <Text style={styles.formError}>{stepsError}</Text>}
